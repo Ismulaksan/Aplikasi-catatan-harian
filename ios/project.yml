@@ -1,0 +1,81 @@
+name: DayNoteAI
+options:
+  bundleIdPrefix: ai.daynote
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  defaultConfig: Debug
+
+packages:
+  DayNoteCore:
+    path: Packages/DayNoteCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  DayNoteAI:
+    type: application
+    platform: iOS
+    sources:
+      - path: DayNoteAI
+    dependencies:
+      - package: DayNoteCore
+      - target: DayNoteWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.daynote.app
+        INFOPLIST_FILE: DayNoteAI/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DayNoteAI/App/DayNoteAI.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  DayNoteWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DayNoteWidgets
+      - path: DayNoteAI/Data/Models
+      - path: DayNoteAI/Data/Repositories/DayNoteStore.swift
+      - path: DayNoteAI/Data/Repositories/DocumentProcessor.swift
+      - path: DayNoteAI/Integrations/NotificationService.swift
+      - path: DayNoteAI/Intents
+    dependencies:
+      - package: DayNoteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.daynote.app.widgets
+        INFOPLIST_FILE: DayNoteWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DayNoteWidgets/DayNoteWidgets.entitlements
+        SKIP_INSTALL: YES
+
+  DayNoteAITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DayNoteAITests
+    dependencies:
+      - target: DayNoteAI
+      - package: DayNoteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.daynote.app.tests
+
+  DayNoteAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DayNoteAIUITests
+    dependencies:
+      - target: DayNoteAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.daynote.app.uitests
+        TEST_TARGET_NAME: DayNoteAI

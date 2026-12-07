@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>DAYNOTE AI</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>ai.daynote.app.deeplink</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>daynote</string>
+            </array>
+        </dict>
+    </array>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <true/>
+    </dict>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>DAYNOTE AI uses your microphone for two-way voice conversations. Audio is processed transiently and not stored permanently by default.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>DAYNOTE AI converts your spoken instructions in Bahasa Indonesia and English into text commands.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>DAYNOTE AI reads your Apple Calendar to detect scheduling conflicts and adds events only when you explicitly approve.</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>DAYNOTE AI integrates with Apple Reminders when you enable the Reminders integration.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>Optional: DAYNOTE AI accesses Contacts only when you authorize contact lookup for meeting preparation.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+</dict>
+</plist>

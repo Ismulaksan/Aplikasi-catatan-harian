@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DAYNOTE AI — Your Adaptive Personal AI Assistant</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg: #0B1020;
+    --surface: #151B2E;
+    --elevated: #1E2640;
+    --primary: #7C5CFF;
+    --secondary: #3B82F6;
+    --highlight: #B794F4;
+    --text: #F2F5FC;
+    --muted: #9AA6C4;
+    --border: rgba(255,255,255,0.09);
+    --shell: #060913;
+  }
+  :root[data-theme="light"] {
+    --bg: #F9F8F6;
+    --surface: #FFFFFF;
+    --elevated: #F3F2F8;
+    --primary: #5B21B6;
+    --secondary: #3B6EA5;
+    --highlight: #7C5CFF;
+    --text: #1C1F2A;
+    --muted: #5F677A;
+    --border: rgba(0,0,0,0.08);
+    --shell: #E9E6F2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    background: var(--shell);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 420px 360px;
+    gap: 24px;
+    max-width: 820px;
+    width: 100%;
+    align-items: start;
+  }
+  @media (max-width: 840px) {
+    .layout { grid-template-columns: 1fr; max-width: 440px; }
+    .side-panel { display: none; }
+  }
+  .phone {
+    background: var(--bg);
+    border-radius: 38px;
+    border: 2px solid var(--border);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.45);
+    height: 820px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .topbar {
+    padding: 16px 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .brand { font-weight: 800; letter-spacing: 0.6px; font-size: 16px; background: linear-gradient(135deg, var(--primary), var(--secondary), var(--highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+  }
+  .orb-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; }
+  .orb {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--highlight));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 28px rgba(124,92,255,0.5);
+    cursor: pointer; font-size: 26px; color: #fff;
+    animation: breathe 3s ease-in-out infinite;
+    border: 2px solid rgba(255,255,255,0.28);
+  }
+  .orb.thinking, .orb.executing { animation: spinpulse 1.1s ease-in-out infinite; }
+  .orb.listening { box-shadow: 0 0 36px rgba(56,189,248,0.85); transform: scale(1.06); }
+  .orb.confirm { box-shadow: 0 0 32px rgba(245,158,11,0.85); }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  @keyframes spinpulse { 0%,100% { transform: scale(0.97); } 50% { transform: scale(1.09); } }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: rgba(124,92,255,0.16); color: var(--highlight);
+  }
+  .pill.green { background: rgba(16,185,129,0.16); color: #34D399; }
+  .pill.red { background: rgba(239,68,68,0.18); color: #F87171; }
+  .pill.amber { background: rgba(245,158,11,0.18); color: #FBBF24; }
+  .pill.blue { background: rgba(59,130,246,0.18); color: #60A5FA; }
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .quick-btn {
+    text-align: left; background: var(--elevated); border: 1px solid var(--border);
+    color: var(--text); border-radius: 14px; padding: 10px; font-size: 12px; cursor: pointer;
+    line-height: 1.3;
+  }
+  .quick-btn:hover { border-color: var(--primary); }
+  .msg { padding: 11px 13px; border-radius: 16px; font-size: 13px; line-height: 1.45; white-space: pre-wrap; max-width: 90%; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+  .msg.ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+  .msg-meta { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .composer {
+    display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--bg);
+  }
+  .composer input, .input, textarea, select {
+    width: 100%; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; border: none; border-radius: 14px; padding: 9px 14px; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .btn-danger { background: rgba(239,68,68,0.18); color: #F87171; border: 1px solid rgba(239,68,68,0.35); border-radius: 12px; padding: 7px 12px; font-weight: 600; font-size: 12px; cursor: pointer; }
+  .btn-ghost { background: var(--elevated); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 7px 12px; font-weight: 600; font-size: 12px; cursor: pointer; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--border); background: var(--surface); padding: 8px 4px 12px;
+  }
+  .tab {
+    background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+  }
+  .tab.active { color: var(--primary); }
+  .tab span.ico { font-size: 18px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .item:last-child { border-bottom: none; }
+  .title { font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: var(--muted); margin: 0; }
+  .seg { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .seg button { white-space: nowrap; font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  .seg button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .side-panel .card { margin-bottom: 14px; }
+  .progress-track { height: 7px; border-radius: 999px; background: var(--elevated); overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- NATIVE iOS-PROPORTIONED DAYNOTE AI INTERFACE -->
+  <div class="phone">
+    <div class="topbar">
+      <div>
+        <div class="brand">DAYNOTE AI</div>
+        <div class="sub" id="engineSubtitle" style="font-size:10px;">Protected Session • Swift 6 DayNoteCore</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀︎ Light</button>
+        <button class="icon-btn hidden" onclick="openSettings()" id="settingsTopBtn">⚙︎</button>
+        <button class="icon-btn hidden" onclick="signOut()" id="signOutBtn" title="Sign Out & Lock">⎋</button>
+      </div>
+    </div>
+
+    <!-- PROTECTED ROUTE AUTH GATE (Supabase Auth / Local JWT) -->
+    <div id="authGate" class="content" style="justify-content:center;">
+      <div class="card">
+        <div class="orb-wrap">
+          <div class="orb" style="width:70px;height:70px;font-size:22px;">🔒</div>
+          <div class="title" style="font-size:17px;">DAYNOTE AI — Protected Access</div>
+          <div class="sub" id="authProviderBadge" style="text-align:center;">Sign in to unlock protected AI, Memory, Tasks & Sync routes</div>
+        </div>
+        <div class="seg" style="justify-content:center;margin:10px 0;">
+          <button id="modeSignInBtn" class="active" onclick="setAuthMode('signin')">Sign In</button>
+          <button id="modeSignUpBtn" onclick="setAuthMode('signup')">Create Account</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <input id="authName" class="input hidden" placeholder="Nama Lengkap" />
+          <input id="authEmail" class="input" type="email" placeholder="Email (contoh: user@daynote.ai)" value="demo@daynote.ai" />
+          <input id="authPass" class="input" type="password" placeholder="Password (min. 8 karakter)" value="DayNote123!" onkeydown="if(event.key==='Enter') submitAuth()" />
+          <div id="authError" class="sub" style="color:#F87171;"></div>
+          <button class="btn-primary" onclick="submitAuth()" id="authSubmitBtn">Sign In & Buka Aplikasi</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title" style="font-size:12px;">Keamanan Protected Routes</div>
+        <p class="sub">Semua endpoint <code>/api/v1/*</code> dilindungi Bearer JWT (Supabase Auth saat <code>SUPABASE_URL</code> terkonfigurasi, atau PBKDF2 + HS256 JWT lokal) dengan isolasi per <code>user_id</code>.</p>
+      </div>
+    </div>
+
+    <!-- TAB 1: AI ASSISTANT -->
+    <div id="tab-assistant" class="content hidden">
+      <div class="card">
+        <div class="orb-wrap">
+          <div id="aiOrb" class="orb" onclick="toggleVoice()" title="Klik untuk bicara (Voice Assistant)">✦</div>
+          <div style="font-weight:700;font-size:15px;" id="greetingText">Selamat datang di DAYNOTE AI</div>
+          <div class="sub" id="orbStatus">Siap membantu • Ketuk Orb untuk Voice Assistant</div>
+          <div class="pill-row">
+            <span class="pill" id="badgePersonality">Adaptif</span>
+            <span class="pill blue" id="badgeLang">Bahasa Indonesia</span>
+            <span class="pill green" id="badgeAgent">PersonalAssistant</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="approvalsBox" class="hidden"></div>
+
+      <div id="quickCommands" class="card">
+        <div class="title" style="margin-bottom:8px;">Perintah Cepat</div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="sendChat('Tolong atur pekerjaan saya untuk besok')">📅 Atur pekerjaan besok</button>
+          <button class="quick-btn" onclick="sendChat('Apa pekerjaan yang belum selesai?')">✅ Tugas belum selesai</button>
+          <button class="quick-btn" onclick="sendChat('Analisis pekerjaan apa yang paling membutuhkan perhatian')">🎯 Analisis prioritas</button>
+          <button class="quick-btn" onclick="sendChat('Carikan catatan tentang rapat SPI')">🔎 Cari catatan rapat</button>
+          <button class="quick-btn" onclick="sendChat('Ingat bahwa saya suka rapat pagi sebelum jam 11')">🧠 Simpan memori baru</button>
+          <button class="quick-btn" onclick="sendChat('Lupakan jam fokus utama')">🛡️ Uji High-Risk (Hapus)</button>
+        </div>
+      </div>
+
+      <div id="chatThread" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <!-- TAB 2: MY DAY -->
+    <div id="tab-myday" class="content hidden"></div>
+
+    <!-- TAB 3: TASKS -->
+    <div id="tab-tasks" class="content hidden"></div>
+
+    <!-- TAB 4: CALENDAR -->
+    <div id="tab-calendar" class="content hidden"></div>
+
+    <!-- TAB 5: MEMORY -->
+    <div id="tab-memory" class="content hidden"></div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="tab-settings" class="content hidden"></div>
+
+    <!-- COMPOSER (shown on Tab 1 when authenticated) -->
+    <div id="composerBar" class="composer hidden">
+      <button class="btn-ghost" onclick="toggleVoice()" id="micBtn" title="Voice Input">🎙</button>
+      <input id="chatInput" placeholder="Tanya atau beri perintah ke DayNote AI..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn-primary" onclick="sendChat()">Kirim</button>
+    </div>
+
+    <!-- 5 NATIVE TABS (locked until authenticated) -->
+    <div id="mainTabBar" class="tabbar hidden">
+      <button class="tab active" data-tab="assistant" onclick="switchTab('assistant')"><span class="ico">✦</span>AI Assistant</button>
+      <button class="tab" data-tab="myday" onclick="switchTab('myday')"><span class="ico">☀︎</span>My Day</button>
+      <button class="tab" data-tab="tasks" onclick="switchTab('tasks')"><span class="ico">☑</span>Tasks</button>
+      <button class="tab" data-tab="calendar" onclick="switchTab('calendar')"><span class="ico">📅</span>Calendar</button>
+      <button class="tab" data-tab="memory" onclick="switchTab('memory')"><span class="ico">🧠</span>Memory</button>
+    </div>
+  </div>
+
+  <!-- RIGHT LIVE INSPECTOR PANEL (Telemetry, Audit Logs, Quick Seed) -->
+  <div class="side-panel">
+    <div class="card">
+      <div class="title">DAYNOTE AI — Live Runtime Inspector</div>
+      <p class="sub" style="margin-bottom:10px;">Terhubung langsung ke <strong>Swift 6 DayNoteCore</strong> (compiled native binary) + <strong>FastAPI-compatible Backend</strong> dengan autentikasi JWT.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="seedSample()">+ Muat Data [Sample] Pengujian</button>
+        <button class="btn-ghost" onclick="refreshAll()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Ekstraksi Tugas Otomatis (Swift Core)</div>
+      <p class="sub" style="margin-bottom:8px;">Uji kalimat alami Bahasa Indonesia / Inggris:</p>
+      <textarea id="extractInput" rows="3">Besok saya harus menyelesaikan laporan SPI, menghubungi bagian keuangan, dan mengirim revisi artikel sebelum Jumat.</textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button class="btn-primary" onclick="runExtract()">✦ Ekstrak via Swift</button>
+      </div>
+      <div id="extractResult" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="title">AI Action Audit Log (Real-Time)</div>
+      <div id="auditLogList" style="max-height:260px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let token = sessionStorage.getItem('daynote_access_token') || null;
+let authMode = 'signin';
+let state = null;
+let activeTab = 'assistant';
+let taskFilter = 'all';
+let memorySubTab = 'memories';
+let messages = [];
+let recognition = null;
+let listening = false;
+
+async function api(path, method = 'GET', body = null) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : null });
+  const data = await res.json();
+  if (res.status === 401 && !path.startsWith('/api/v1/auth/')) {
+    lockToAuthGate('Sesi berakhir atau tidak terotorisasi. Silakan login kembali.');
+    throw new Error('Unauthorized');
+  }
+  if (!res.ok) {
+    throw new Error(data?.error?.message || data?.error || 'Request failed');
+  }
+  return data;
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById('modeSignInBtn').classList.toggle('active', mode === 'signin');
+  document.getElementById('modeSignUpBtn').classList.toggle('active', mode === 'signup');
+  document.getElementById('authName').classList.toggle('hidden', mode !== 'signup');
+  document.getElementById('authSubmitBtn').textContent = mode === 'signin' ? 'Sign In & Buka Aplikasi' : 'Daftar Akun & Masuk';
+  document.getElementById('authError').textContent = '';
+}
+
+function lockToAuthGate(msg = '') {
+  token = null;
+  sessionStorage.removeItem('daynote_access_token');
+  document.getElementById('authGate').classList.remove('hidden');
+  document.getElementById('mainTabBar').classList.add('hidden');
+  document.getElementById('composerBar').classList.add('hidden');
+  document.getElementById('settingsTopBtn').classList.add('hidden');
+  document.getElementById('signOutBtn').classList.add('hidden');
+  ['assistant','myday','tasks','calendar','memory','settings'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+  if (msg) document.getElementById('authError').textContent = msg;
+}
+
+function unlockApp() {
+  document.getElementById('authGate').classList.add('hidden');
+  document.getElementById('mainTabBar').classList.remove('hidden');
+  document.getElementById('settingsTopBtn').classList.remove('hidden');
+  document.getElementById('signOutBtn').classList.remove('hidden');
+  switchTab('assistant');
+}
+
+async function submitAuth() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPass').value;
+  const display_name = document.getElementById('authName').value.trim() || email.split('@')[0];
+  document.getElementById('authError').textContent = '';
+  try {
+    const endpoint = authMode === 'signup' ? '/api/v1/auth/sign-up' : '/api/v1/auth/sign-in';
+    const resp = await api(endpoint, 'POST', { email, password, display_name });
+    if (resp.email_confirmation_required) {
+      document.getElementById('authError').style.color = '#34D399';
+      document.getElementById('authError').textContent = 'Akun dibuat! Konfirmasi email Anda sebelum masuk.';
+      return;
+    }
+    token = resp.access_token;
+    sessionStorage.setItem('daynote_access_token', token);
+    unlockApp();
+    await refreshAll();
+  } catch (err) {
+    document.getElementById('authError').style.color = '#F87171';
+    document.getElementById('authError').textContent = err.message;
+  }
+}
+
+async function signOut() {
+  try { await api('/api/v1/auth/sign-out', 'POST', {}); } catch {}
+  messages = [];
+  lockToAuthGate('Anda telah keluar. Semua rute terlindungi dikunci.');
+}
+
+async function init() {
+  try {
+    const h = await fetch('/health').then(r => r.json());
+    document.getElementById('authProviderBadge').textContent =
+      h.auth_provider === 'supabase'
+        ? 'Auth Provider: Supabase Auth Live (Protected Routes Active)'
+        : 'Auth Provider: Local PBKDF2 + HS256 JWT (Set SUPABASE_URL untuk Supabase Live)';
+  } catch {}
+  if (token) {
+    try {
+      await api('/api/v1/auth/me');
+      unlockApp();
+      await refreshAll();
+      return;
+    } catch {}
+  }
+  lockToAuthGate();
+}
+
+function updateGreeting() {
+  const h = new Date().getHours();
+  const g = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 19 ? 'Selamat sore' : 'Selamat malam';
+  const name = state?.preferences?.display_name || 'Pengguna';
+  document.getElementById('greetingText').textContent = `${g}, ${name}`;
+}
+
+async function refreshAll() {
+  state = await api('/api/v1/bootstrap');
+  updateGreeting();
+  renderApprovals();
+  renderMyDay();
+  renderTasks();
+  renderCalendar();
+  renderMemory();
+  renderSettings();
+  renderAuditLogs();
+  if (state.preferences) {
+    document.getElementById('badgePersonality').textContent = state.preferences.personality;
+    document.getElementById('badgeLang').textContent = state.preferences.language === 'en' ? 'English' : 'Bahasa Indonesia';
+  }
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  ['assistant','myday','tasks','calendar','memory','settings'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.getElementById('composerBar').classList.toggle('hidden', tab !== 'assistant');
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+}
+
+function openSettings() { switchTab('settings'); }
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀︎ Light' : '☾ Dark';
+}
+
+function setOrb(mode, label) {
+  const orb = document.getElementById('aiOrb');
+  orb.className = 'orb ' + mode;
+  document.getElementById('orbStatus').textContent = label;
+}
+
+async function sendChat(prefill = null) {
+  const input = document.getElementById('chatInput');
+  const text = (prefill ?? input.value).trim();
+  if (!text) return;
+  if (!prefill) input.value = '';
+  document.getElementById('quickCommands').classList.add('hidden');
+  messages.push({ role: 'user', content: text });
+  renderMessages();
+  setOrb('thinking', 'Menganalisis konteks & memori...');
+
+  const res = await api('/api/v1/ai/chat', 'POST', { message: text });
+  document.getElementById('badgeAgent').textContent = (res.agent || 'PersonalAssistant').replace('Agent','');
+  document.getElementById('badgePersonality').textContent = res.personality || 'adaptive';
+  document.getElementById('badgeLang').textContent = res.reply_language === 'en' ? 'English' : 'Bahasa Indonesia';
+
+  messages.push({
+    role: 'ai',
+    content: res.reply,
+    meta: `${res.agent} • ${res.personality} • ${res.routing_target}`,
+    citations: res.citations || []
+  });
+  renderMessages();
+  await refreshAll();
+
+  if (state.pending_approvals?.length) {
+    setOrb('confirm', 'Menunggu persetujuan tindakan Anda');
+  } else {
+    setOrb('idle', 'Siap membantu');
+  }
+}
+
+function renderMessages() {
+  const box = document.getElementById('chatThread');
+  box.innerHTML = messages.map(m => `
+    <div class="msg ${m.role === 'user' ? 'user' : 'ai'}">
+      <div>${escapeHtml(m.content)}</div>
+      ${m.citations?.length ? `<div class="msg-meta" style="color:var(--highlight)">Sumber: ${m.citations.map(c => escapeHtml(c.attribution)).join(' ')}</div>` : ''}
+      ${m.meta ? `<div class="msg-meta">${escapeHtml(m.meta)}</div>` : ''}
+    </div>
+  `).join('');
+  document.getElementById('tab-assistant').scrollTop = 99999;
+}
+
+function renderApprovals() {
+  const list = state?.pending_approvals || [];
+  const box = document.getElementById('approvalsBox');
+  if (!list.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  box.classList.remove('hidden');
+  box.innerHTML = list.map(a => `
+    <div class="card" style="border-color:rgba(245,158,11,0.5);margin-bottom:8px;">
+      <div class="row">
+        <div class="title">${escapeHtml(a.human_title)}</div>
+        <span class="pill ${a.risk === 'high' ? 'red' : 'amber'}">${a.risk.toUpperCase()} RISK</span>
+      </div>
+      <p class="sub" style="margin:6px 0 10px;">${escapeHtml(a.reason)}</p>
+      <div class="row">
+        <button class="btn-danger" style="flex:1" onclick="decideAction('${a.action_id}', false)">Tolak</button>
+        <button class="btn-primary" style="flex:1" onclick="decideAction('${a.action_id}', true)">Setujui & Jalankan</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function decideAction(actionId, approve) {
+  setOrb('executing', approve ? 'Menjalankan tindakan terotorisasi...' : 'Membatalkan...');
+  const res = await api('/api/v1/ai/approve', 'POST', { action_id: actionId, approve });
+  messages.push({ role: 'ai', content: (res.status === 'succeeded' ? '✓ ' : '⊘ ') + (res.summary || ''), meta: 'Balanced Autonomy Decision' });
+  renderMessages();
+  await refreshAll();
+  setOrb('idle', 'Siap membantu');
+}
+
+function renderMyDay() {
+  const el = document.getElementById('tab-myday');
+  const rep = state.daily_report;
+  const plan = state.plan || {};
+  const tasks = state.tasks || [];
+  const total = tasks.length;
+  const done = tasks.filter(t => t.status === 'completed').length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="sub">${new Date().toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}</div>
+      <div class="title" style="font-size:17px;margin-top:4px;">Morning Briefing & Daily Progress</div>
+      <div class="row" style="margin-top:8px;">
+        <span class="sub">${total ? `${done} dari ${total} tugas selesai (${pct}%)` : 'Belum ada tugas hari ini'}</span>
+        <span class="pill">${rep.has_sufficient_data ? 'Data Aktif' : 'Belum Ada Data'}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+
+    ${(plan.proactive_suggestions || []).length ? `
+    <div class="card">
+      <div class="title" style="color:var(--highlight);">✦ Rekomendasi Proaktif AI</div>
+      ${plan.proactive_suggestions.map(s => `
+        <div class="item">
+          <div style="font-weight:600;font-size:13px;">${escapeHtml(s.title)}</div>
+          <div class="sub">${escapeHtml(s.detail)}</div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+
+    <div class="card">
+      <div class="title">🎯 Prioritas Hari Ini (Swift Prioritizer)</div>
+      ${(plan.top_priorities || []).length ? plan.top_priorities.map(p => `
+        <div class="item row">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(p.title)}</div>
+            <div class="sub">${escapeHtml(p.rationale)}</div>
+          </div>
+          <span class="pill ${p.priority==='urgent'?'red':p.priority==='high'?'amber':'blue'}">${p.priority}</span>
+        </div>
+      `).join('') : '<p class="sub">Belum ada tugas terbuka. Klik "+ Muat Data [Sample]" atau tambah tugas di tab Tasks.</p>'}
+    </div>
+
+    <div class="card">
+      <div class="title">⏱ Blok Waktu & Agenda AI Planner</div>
+      ${(plan.scheduled_blocks || []).length ? plan.scheduled_blocks.map(b => `
+        <div class="item row">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(b.title)}</div>
+            <div class="sub">${fmtTime(b.start)} – ${fmtTime(b.end)}</div>
+          </div>
+          <span class="pill ${b.is_existing_event ? 'blue' : ''}">${b.is_existing_event ? 'Agenda' : 'Fokus'}</span>
+        </div>
+      `).join('') : '<p class="sub">Belum ada blok jadwal dialokasikan hari ini.</p>'}
+      ${(plan.warnings || []).map(w => `<div class="sub" style="color:#FBBF24;margin-top:6px;">⚠️ ${escapeHtml(w)}</div>`).join('')}
+    </div>
+  `;
+}
+
+function renderTasks() {
+  const el = document.getElementById('tab-tasks');
+  const all = state.tasks || [];
+  const filtered = all.filter(t => {
+    if (taskFilter === 'completed') return t.status === 'completed';
+    if (taskFilter === 'open') return t.status !== 'completed';
+    if (taskFilter === 'urgent') return t.priority === 'urgent' || t.priority === 'high';
+    return true;
+  });
+
+  el.innerHTML = `
+    <div class="seg">
+      ${[['all','Semua'],['open','Aktif'],['urgent','Prioritas Tinggi'],['completed','Selesai']].map(([k,l]) =>
+        `<button class="${taskFilter===k?'active':''}" onclick="taskFilter='${k}';renderTasks()">${l}</button>`
+      ).join('')}
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <input id="quickTaskInput" class="input" placeholder="Tambah tugas cepat..." onkeydown="if(event.key==='Enter') addTaskQuick()" />
+        <button class="btn-primary" onclick="addTaskQuick()">+</button>
+      </div>
+    </div>
+
+    ${(state.projects || []).length ? `
+    <div class="card">
+      <div class="title">Proyek Aktif</div>
+      ${state.projects.map(p => {
+        const pt = all.filter(t => t.project_id === p.id);
+        const pd = pt.filter(t => t.status === 'completed').length;
+        return `<div class="item row">
+          <div><div style="font-weight:600;font-size:13px;">${escapeHtml(p.name)}</div><div class="sub">${escapeHtml(p.objective || '')}</div></div>
+          <span class="pill">${pt.length ? Math.round((pd/pt.length)*100)+'%' : '0 tugas'}</span>
+        </div>`;
+      }).join('')}
+    </div>` : ''}
+
+    <div class="card">
+      <div class="title">Daftar Tugas (${filtered.length})</div>
+      ${filtered.length ? filtered.map(t => `
+        <div class="item row">
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleTask('${t.id}','${t.status}')">
+            <span style="font-size:18px;color:${t.status==='completed'?'#34D399':'var(--primary)'}">${t.status==='completed'?'☑':'☐'}</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;${t.status==='completed'?'text-decoration:line-through;opacity:0.6;':''}">${escapeHtml(t.title)}</div>
+              <div class="sub">${t.due_date ? fmtDateTime(t.due_date) : 'Tanpa tenggat'}</div>
+            </div>
+          </div>
+          <span class="pill ${t.priority==='urgent'?'red':t.priority==='high'?'amber':'blue'}">${t.priority}</span>
+        </div>
+      `).join('') : '<p class="sub">Tidak ada tugas pada filter ini.</p>'}
+    </div>
+  `;
+}
+
+async function addTaskQuick() {
+  const inp = document.getElementById('quickTaskInput');
+  const title = inp.value.trim();
+  if (!title) return;
+  await api('/api/v1/tasks', 'POST', { title, priority: 'medium' });
+  inp.value = '';
+  await refreshAll();
+}
+
+async function toggleTask(id, current) {
+  await api('/api/v1/tasks/' + id, 'PATCH', { status: current === 'completed' ? 'notStarted' : 'completed' });
+  await refreshAll();
+}
+
+function renderCalendar() {
+  const el = document.getElementById('tab-calendar');
+  const events = state.events || [];
+  const conflicts = state.plan?.conflicts || [];
+
+  el.innerHTML = `
+    ${conflicts.length ? `
+    <div class="card" style="border-color:rgba(239,68,68,0.5);">
+      <div class="title" style="color:#F87171;">⚠️ ${conflicts.length} Benturan Jadwal Terdeteksi</div>
+      ${conflicts.map(c => `
+        <div class="item">
+          <div style="font-size:12px;font-weight:600;">${escapeHtml(c.first_title)} ↔ ${escapeHtml(c.second_title)}</div>
+          <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+            ${(c.suggested_slots || []).map(s => `
+              <button class="btn-ghost" onclick="rescheduleEvent('${c.second_id}','${s.start}','${s.end}')">Pindah ke ${fmtDateTime(s.start)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+
+    <div class="card">
+      <div class="title">Tambah Agenda Internal</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <input id="evTitle" class="input" placeholder="Judul agenda / rapat..." />
+        <button class="btn-primary" onclick="addQuickEvent()">+ Tambah Agenda (+1 jam dari sekarang)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Agenda Terjadwal (${events.length})</div>
+      ${events.length ? events.map(e => `
+        <div class="item row">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(e.title)}</div>
+            <div class="sub">${fmtDateTime(e.start_date)} – ${fmtTime(e.end_date)} ${e.location ? '• ' + escapeHtml(e.location) : ''}</div>
+          </div>
+          <span class="pill blue">${e.is_meeting ? 'Meeting' : 'Event'}</span>
+        </div>
+      `).join('') : '<p class="sub">Belum ada agenda.</p>'}
+    </div>
+  `;
+}
+
+async function addQuickEvent() {
+  const title = document.getElementById('evTitle').value.trim();
+  if (!title) return;
+  const start = new Date(Date.now() + 3600000);
+  const end = new Date(start.getTime() + 3600000);
+  await api('/api/v1/calendar/events', 'POST', { title, start_date: start.toISOString(), end_date: end.toISOString(), is_meeting: true });
+  await refreshAll();
+}
+
+async function rescheduleEvent(id, start, end) {
+  await api('/api/v1/calendar/events/' + id, 'PATCH', { start_date: start, end_date: end });
+  await refreshAll();
+}
+
+function renderMemory() {
+  const el = document.getElementById('tab-memory');
+  const mems = state.memories || [];
+  const pending = mems.filter(m => m.approval_status === 'pending');
+  const approved = mems.filter(m => m.approval_status === 'approved');
+  const notes = state.notes || [];
+
+  el.innerHTML = `
+    <div class="seg">
+      ${[['memories','Memori'],['notes','Smart Notes'],['journal','Jurnal']].map(([k,l]) =>
+        `<button class="${memorySubTab===k?'active':''}" onclick="memorySubTab='${k}';renderMemory()">${l}</button>`
+      ).join('')}
+    </div>
+
+    ${memorySubTab === 'memories' ? `
+      ${pending.length ? `
+      <div class="card" style="border-color:rgba(245,158,11,0.5);">
+        <div class="title" style="color:#FBBF24;">Menunggu Persetujuan Memori (${pending.length})</div>
+        ${pending.map(m => `
+          <div class="item">
+            <div style="font-size:13px;">${escapeHtml(m.content)}</div>
+            <div class="sub" style="margin:4px 0 8px;">${m.category} • ${m.source_kind} • ${m.sensitivity}</div>
+            <div class="row">
+              <button class="btn-danger" onclick="deleteMemory('${m.id}')">Hapus</button>
+              <button class="btn-primary" onclick="approveMemory('${m.id}')">Setujui</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>` : ''}
+
+      <div class="card">
+        <div class="title">Memori Pribadi Aktif (${approved.length})</div>
+        <div class="row" style="margin:8px 0;">
+          <input id="newMemInput" class="input" placeholder="Tambah memori yang Anda izinkan..." />
+          <button class="btn-primary" onclick="addMemory()">+</button>
+        </div>
+        ${approved.length ? approved.map(m => `
+          <div class="item row">
+            <div>
+              <div style="font-size:13px;">${escapeHtml(m.content)}</div>
+              <div class="sub">${m.category} • ${m.sensitivity}</div>
+            </div>
+            <button class="btn-danger" onclick="deleteMemory('${m.id}')">Hapus</button>
+          </div>
+        `).join('') : '<p class="sub">Belum ada memori yang disetujui.</p>'}
+      </div>
+    ` : memorySubTab === 'notes' ? `
+      <div class="card">
+        <div class="title">Buat Smart Note Baru</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <input id="noteTitle" class="input" placeholder="Judul catatan..." />
+          <textarea id="noteBody" rows="3" placeholder="Tulis catatan..."></textarea>
+          <button class="btn-primary" onclick="addNote()">Simpan & Indeks untuk RAG</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title">Smart Notes (${notes.length})</div>
+        ${notes.map(n => `
+          <div class="item">
+            <div style="font-weight:700;font-size:13px;">${escapeHtml(n.title)}</div>
+            <p class="sub" style="margin:4px 0;">${escapeHtml(n.body_markdown)}</p>
+            <button class="btn-ghost" onclick="extractFromNote('${escapeAttr(n.body_markdown)}')">✦ Ekstrak Tugas</button>
+          </div>
+        `).join('') || '<p class="sub">Belum ada catatan.</p>'}
+      </div>
+    ` : `
+      <div class="card">
+        <div class="title">Jurnal Harian (Morning & Evening)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <textarea id="jGoals" rows="2" placeholder="Morning Planning — Tujuan utama hari ini..."></textarea>
+          <textarea id="jReflect" rows="2" placeholder="Evening Reflection — Pencapaian & pelajaran..."></textarea>
+          <button class="btn-primary" onclick="saveJournal()">Simpan Jurnal</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="title">Riwayat Jurnal</div>
+        ${(state.journals || []).map(j => `<div class="item"><div class="title">${escapeHtml(j.date)}</div><div class="sub">${escapeHtml(j.main_goals || j.content || '')}</div></div>`).join('') || '<p class="sub">Belum ada entri jurnal.</p>'}
+      </div>
+    `}
+  `;
+}
+
+async function addMemory() {
+  const inp = document.getElementById('newMemInput');
+  if (!inp.value.trim()) return;
+  await api('/api/v1/memory', 'POST', { content: inp.value.trim(), category: 'preference', approval_status: 'approved' });
+  inp.value = '';
+  await refreshAll();
+}
+async function approveMemory(id) { await api('/api/v1/memory/' + id, 'PATCH', { approval_status: 'approved' }); await refreshAll(); }
+async function deleteMemory(id) { await api('/api/v1/memory/' + id, 'DELETE'); await refreshAll(); }
+async function addNote() {
+  const t = document.getElementById('noteTitle').value.trim();
+  const b = document.getElementById('noteBody').value.trim();
+  if (!t && !b) return;
+  await api('/api/v1/notes', 'POST', { title: t || b.slice(0,40), body_markdown: b });
+  await refreshAll();
+}
+function extractFromNote(body) {
+  document.getElementById('extractInput').value = body;
+  runExtract();
+}
+async function saveJournal() {
+  await api('/api/v1/journal', 'POST', {
+    main_goals: document.getElementById('jGoals').value.trim(),
+    evening_reflection: document.getElementById('jReflect').value.trim()
+  });
+  await refreshAll();
+}
+
+function renderSettings() {
+  const el = document.getElementById('tab-settings');
+  const p = state.preferences || {};
+  el.innerHTML = `
+    <div class="card">
+      <div class="title">Konfigurasi AI & Bahasa</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <label class="sub">Mode Kepribadian AI</label>
+        <select id="prefPers" onchange="savePrefs()">
+          ${['adaptive','professional','friendly','strategic','academic','concise'].map(m => `<option value="${m}" ${p.personality===m?'selected':''}>${m}</option>`).join('')}
+        </select>
+        <label class="sub">Bahasa Utama</label>
+        <select id="prefLang" onchange="savePrefs()">
+          <option value="id" ${p.language==='id'?'selected':''}>Bahasa Indonesia</option>
+          <option value="en" ${p.language==='en'?'selected':''}>English</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Balanced Autonomy Guardrails</div>
+      <div class="item row"><span style="font-size:12px;">Low-Risk Auto-Execute</span><input type="checkbox" id="prefLow" ${p.auto_execute_low_risk?'checked':''} onchange="savePrefs()" /></div>
+      <div class="item row"><span style="font-size:12px;">Konfirmasi Medium-Risk</span><input type="checkbox" id="prefMed" ${p.confirm_medium_risk?'checked':''} onchange="savePrefs()" /></div>
+      <div class="item row"><span style="font-size:12px;">High-Risk Approval</span><span class="pill red">LOCKED ON</span></div>
+    </div>
+
+    <div class="card">
+      <div class="title">Integrasi Eksternal (Status Jujur)</div>
+      ${(state.integrations || []).map(i => `
+        <div class="item">
+          <div class="row"><strong style="font-size:12px;">${escapeHtml(i.name)}</strong><span class="pill">${i.status}</span></div>
+          <div class="sub">${escapeHtml(i.note)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+async function savePrefs() {
+  await api('/api/v1/preferences', 'POST', {
+    personality: document.getElementById('prefPers').value,
+    language: document.getElementById('prefLang').value,
+    auto_execute_low_risk: document.getElementById('prefLow').checked,
+    confirm_medium_risk: document.getElementById('prefMed').checked
+  });
+  await refreshAll();
+}
+
+async function seedSample() {
+  await api('/api/v1/seed-sample', 'POST', {});
+  await refreshAll();
+}
+
+async function runExtract() {
+  const text = document.getElementById('extractInput').value.trim();
+  if (!text) return;
+  const res = await api('/api/v1/ai/extract', 'POST', { text });
+  const items = res.items || [];
+  const box = document.getElementById('extractResult');
+  box.innerHTML = items.map((it, idx) => `
+    <div class="item row">
+      <div>
+        <div style="font-weight:600;font-size:12px;">${escapeHtml(it.title)}</div>
+        <div class="sub">${it.kind.toUpperCase()} • ${it.firm_date ? fmtDateTime(it.firm_date) : (it.requires_date_confirmation ? 'Tanggal perkiraan (perlu konfirmasi)' : 'Tanpa tenggat')}</div>
+      </div>
+      <button class="btn-ghost" onclick="commitExtracted('${escapeAttr(it.title)}','${it.firm_date || ''}')">+ Buat</button>
+    </div>
+  `).join('') || '<p class="sub">Tidak ada item terdeteksi.</p>';
+}
+
+async function commitExtracted(title, due) {
+  await api('/api/v1/tasks', 'POST', { title, due_date: due || null, priority: 'high' });
+  await refreshAll();
+}
+
+function renderAuditLogs() {
+  const box = document.getElementById('auditLogList');
+  const logs = state.action_logs || [];
+  box.innerHTML = logs.length ? logs.slice(0, 12).map(l => `
+    <div class="item">
+      <div class="row">
+        <strong style="font-size:12px;">${escapeHtml(l.tool_name)}</strong>
+        <span class="pill ${l.execution_status==='succeeded'?'green':l.execution_status==='awaitingApproval'?'amber':'red'}">${l.execution_status}</span>
+      </div>
+      <div class="sub">${escapeHtml(l.result_summary || '')}</div>
+    </div>
+  `).join('') : '<p class="sub">Belum ada tindakan AI yang terekam.</p>';
+}
+
+function toggleVoice() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert('Web Speech Recognition tidak tersedia di browser ini. Pada iPhone native, Voice Assistant menggunakan Speech Framework + AVFoundation.');
+    return;
+  }
+  if (listening && recognition) { recognition.stop(); return; }
+  recognition = new SpeechRec();
+  recognition.lang = state?.preferences?.language === 'en' ? 'en-US' : 'id-ID';
+  recognition.interimResults = false;
+  listening = true;
+  setOrb('listening', 'Mendengarkan suara Anda...');
+  recognition.onresult = (ev) => {
+    const transcript = ev.results[0][0].transcript;
+    sendChat(transcript);
+  };
+  recognition.onend = () => { listening = false; setOrb('idle', 'Siap membantu'); };
+  recognition.onerror = () => { listening = false; setOrb('idle', 'Gagal membaca suara / izin mikrofon ditolak'); };
+  recognition.start();
+}
+
+function fmtDateTime(iso) { try { return new Date(iso).toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }); } catch { return iso; } }
+function fmtTime(iso) { try { return new Date(iso).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }); } catch { return iso; } }
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s) { return String(s || '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' '); }
+
+init();
+</script>
+</body>
+</html>

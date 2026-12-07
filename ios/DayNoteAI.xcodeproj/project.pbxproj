@@ -1,0 +1,688 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D9A4E8A7CF55150B263EAD40 /* AssistantCoordinator.swift */ = {isa = PBXBuildFile; fileRef = BE1D1C298D8A413C0A28A73A /* AssistantCoordinator.swift */; };
+		8AECF76E450E49458FE70865 /* BackendAPIClient.swift */ = {isa = PBXBuildFile; fileRef = E7AE597615EE2733D5239423 /* BackendAPIClient.swift */; };
+		61BDFFE4DEEC4FA0E54DFB69 /* FoundationModelsClient.swift */ = {isa = PBXBuildFile; fileRef = B3DE0FF3CEF41A1F112290D9 /* FoundationModelsClient.swift */; };
+		D3A4BD37220183D3C74BB099 /* ToolExecutionEngine.swift */ = {isa = PBXBuildFile; fileRef = 3CF50C6908F3614710AD09A8 /* ToolExecutionEngine.swift */; };
+		64067487C61A400AF709D722 /* AppEnvironment.swift */ = {isa = PBXBuildFile; fileRef = F647B43BDCC4B80858B8512A /* AppEnvironment.swift */; };
+		4F26068657C58E6D20AD1437 /* DayNoteAIApp.swift */ = {isa = PBXBuildFile; fileRef = 580795F56600E85B2748E1C6 /* DayNoteAIApp.swift */; };
+		D0C0420417CB9D7CD418AABE /* RootTabView.swift */ = {isa = PBXBuildFile; fileRef = 6C9218283509624BAD14675A /* RootTabView.swift */; };
+		1527CA6A39272BA58E3ED7B8 /* MemoryModels.swift */ = {isa = PBXBuildFile; fileRef = BA2F309EDCAEA7F169621CC4 /* MemoryModels.swift */; };
+		669B9374CB306EBAB862171E /* ProductivityModels.swift */ = {isa = PBXBuildFile; fileRef = 59399A539B7048B434DC7531 /* ProductivityModels.swift */; };
+		A8992A1067D17C38F2ABCD37 /* SystemModels.swift */ = {isa = PBXBuildFile; fileRef = BBBC55001FB69A9E2A1E5702 /* SystemModels.swift */; };
+		43426B54F3C93F61E4A57490 /* UserModels.swift */ = {isa = PBXBuildFile; fileRef = 559A849DD5CA63CC5930BB67 /* UserModels.swift */; };
+		37156DBAC2B1FFA28A7DDFFE /* DayNoteStore.swift */ = {isa = PBXBuildFile; fileRef = B2C43CF9B6B589CAEAC6D987 /* DayNoteStore.swift */; };
+		C81D9C651B64EA06E9097DB8 /* DocumentProcessor.swift */ = {isa = PBXBuildFile; fileRef = 3A0783D8791C1777878E779B /* DocumentProcessor.swift */; };
+		92CEB66B77863C8667EFE1CE /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = C2CB4E19DF9FFD2683DB1B57 /* SyncEngine.swift */; };
+		169D013D59FCF08A65F188F6 /* AIOrbView.swift */ = {isa = PBXBuildFile; fileRef = 39B6893AF1F2B871E7D7E511 /* AIOrbView.swift */; };
+		E8693F9DEC489968EBAEFE34 /* AudioWaveformView.swift */ = {isa = PBXBuildFile; fileRef = FEE4D6A2F9218E3448C87866 /* AudioWaveformView.swift */; };
+		4E105ECB9EFE73E39AB12F02 /* GlassCard.swift */ = {isa = PBXBuildFile; fileRef = A78BEFDDE5F069C8B86B7C8D /* GlassCard.swift */; };
+		36C05684A347A4579E206C4A /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 26D3E7F8897D7E590372857F /* Theme.swift */; };
+		3AD008A187B72F3FF3C3ACA1 /* CalendarService.swift */ = {isa = PBXBuildFile; fileRef = 906C1DEF6BD7A97CCA5EE53F /* CalendarService.swift */; };
+		87C7740B11252D06E4A8EF55 /* ExternalIntegrationManager.swift */ = {isa = PBXBuildFile; fileRef = 62E1E6DEDA0BAA93439CDD77 /* ExternalIntegrationManager.swift */; };
+		944D33B5F09916E8AE8DA5A6 /* NotificationService.swift */ = {isa = PBXBuildFile; fileRef = B15772BE115F8CE8FD1CF51F /* NotificationService.swift */; };
+		778E21FC3987738F0AF54AD1 /* DayNoteAppEntities.swift */ = {isa = PBXBuildFile; fileRef = 107A7492220B00F05D675D8F /* DayNoteAppEntities.swift */; };
+		7ABB51B489D4162BC7D3A1EF /* DayNoteAppIntents.swift */ = {isa = PBXBuildFile; fileRef = 3453E7597A5FCB5C1D8F88E2 /* DayNoteAppIntents.swift */; };
+		A4B332F90285B225A25E0823 /* DayNoteShortcutsProvider.swift */ = {isa = PBXBuildFile; fileRef = E274D90BF81347E972435A54 /* DayNoteShortcutsProvider.swift */; };
+		B7AE008CFBB50D45D4CC4276 /* AssistantHomeView.swift */ = {isa = PBXBuildFile; fileRef = 0BBC9441770EC50B1A83D29D /* AssistantHomeView.swift */; };
+		9F5E7000881263415EFB96F1 /* AuthGateView.swift */ = {isa = PBXBuildFile; fileRef = F44982729BE6244BB1261663 /* AuthGateView.swift */; };
+		2F01CEF94104C18B3799C76A /* CalendarScreenView.swift */ = {isa = PBXBuildFile; fileRef = 8EE4F8A9DB9B5D0E75EF5A9B /* CalendarScreenView.swift */; };
+		8C08FA6A53DAC2017F9E6B21 /* MemoryHubView.swift */ = {isa = PBXBuildFile; fileRef = CCFDF28FC63EF4614432BAA6 /* MemoryHubView.swift */; };
+		34804F47F09D5289EF842BAF /* MyDayView.swift */ = {isa = PBXBuildFile; fileRef = 3D62F70CE18F65EADF141A03 /* MyDayView.swift */; };
+		465C4594B620E37DE85618AF /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = 78288284AEDFEE3591DB1FDD /* SettingsView.swift */; };
+		7E8E6A212A0C8E0292B77AAA /* TasksView.swift */ = {isa = PBXBuildFile; fileRef = F8FF462E7809D82B597BBA1C /* TasksView.swift */; };
+		F866E4F8F58462A0C588DEF0 /* ConsentManager.swift */ = {isa = PBXBuildFile; fileRef = 0CF84EB07DF2D97FE53AC923 /* ConsentManager.swift */; };
+		56873A991F9B3A9DDE68F280 /* KeychainService.swift */ = {isa = PBXBuildFile; fileRef = C21309D74C331FC650546476 /* KeychainService.swift */; };
+		9D243CF95B98E05F25449371 /* LocalEncryptionService.swift */ = {isa = PBXBuildFile; fileRef = 4431858DE75E51A9516A828B /* LocalEncryptionService.swift */; };
+		DBC3CB97A79B47886BDE5BA1 /* SupabaseAuthService.swift */ = {isa = PBXBuildFile; fileRef = 873A36EDC1009CEC074BF455 /* SupabaseAuthService.swift */; };
+		A5376442579E9CAD5E7089FE /* VoiceAssistantService.swift */ = {isa = PBXBuildFile; fileRef = FEEDB4FFBF15ED475D63A262 /* VoiceAssistantService.swift */; };
+		080689E614A776C41D90E14D /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = D5283F60431C3C7A2FFCF4C8 /* Assets.xcassets */; };
+		CFC260B10F6BBEE380E4DD96 /* PrivacyInfo.xcprivacy */ = {isa = PBXBuildFile; fileRef = 8C6F57D796291B5A0D8EF5A7 /* PrivacyInfo.xcprivacy */; };
+		3FC0580605DC071A1E5D3073 /* DayNoteWidgetsBundle.swift */ = {isa = PBXBuildFile; fileRef = F937E318A7234DC1DDBA2925 /* DayNoteWidgetsBundle.swift */; };
+		73FDDE277A58DB8705F0A997 /* MemoryModels.swift */ = {isa = PBXBuildFile; fileRef = BA2F309EDCAEA7F169621CC4 /* MemoryModels.swift */; };
+		9FD6FEFFDCEBEE3A0307C36F /* ProductivityModels.swift */ = {isa = PBXBuildFile; fileRef = 59399A539B7048B434DC7531 /* ProductivityModels.swift */; };
+		A700409E2AA5DDE8C0391EA9 /* SystemModels.swift */ = {isa = PBXBuildFile; fileRef = BBBC55001FB69A9E2A1E5702 /* SystemModels.swift */; };
+		FA8391AAAE12DE26465287C5 /* UserModels.swift */ = {isa = PBXBuildFile; fileRef = 559A849DD5CA63CC5930BB67 /* UserModels.swift */; };
+		8B33C55AB5829F220CB515B5 /* DayNoteStore.swift */ = {isa = PBXBuildFile; fileRef = B2C43CF9B6B589CAEAC6D987 /* DayNoteStore.swift */; };
+		6F4AFBC095165F51036C445A /* DocumentProcessor.swift */ = {isa = PBXBuildFile; fileRef = 3A0783D8791C1777878E779B /* DocumentProcessor.swift */; };
+		2DDAEDB7930BE7186F60FA11 /* NotificationService.swift */ = {isa = PBXBuildFile; fileRef = B15772BE115F8CE8FD1CF51F /* NotificationService.swift */; };
+		6EFA60C9763D13FDE978C51C /* DayNoteAppEntities.swift */ = {isa = PBXBuildFile; fileRef = 107A7492220B00F05D675D8F /* DayNoteAppEntities.swift */; };
+		C59CC1201E8A8DE4401EE2F0 /* DayNoteAppIntents.swift */ = {isa = PBXBuildFile; fileRef = 3453E7597A5FCB5C1D8F88E2 /* DayNoteAppIntents.swift */; };
+		5DF78FE0C88B574543B58B86 /* DayNoteShortcutsProvider.swift */ = {isa = PBXBuildFile; fileRef = E274D90BF81347E972435A54 /* DayNoteShortcutsProvider.swift */; };
+		7B8776AC67B7386B52FE6155 /* DayNoteIntegrationTests.swift */ = {isa = PBXBuildFile; fileRef = 44A448410C31D7B88DA89C5A /* DayNoteIntegrationTests.swift */; };
+		5F22C3FFCE48D09E1FD0099A /* DayNoteAIUITests.swift */ = {isa = PBXBuildFile; fileRef = 9FB19C5904258B23A5D6A105 /* DayNoteAIUITests.swift */; };
+		ED426885BF3D2708643B6CEF /* DayNoteCore in Frameworks */ = {isa = PBXBuildFile; productRef = 46448A6774F5120134E74F96 /* DayNoteCore */; };
+		9EF665612BBCF5B185ADC727 /* DayNoteCore in Frameworks */ = {isa = PBXBuildFile; productRef = B6CCC0AE988FEDC52F8087E0 /* DayNoteCore */; };
+		B4D144E0070C26A4C7CA09AB /* DayNoteCore in Frameworks */ = {isa = PBXBuildFile; productRef = D409D8AA0D1072D7EF8BBADD /* DayNoteCore */; };
+		613088DC14B73BB77ADF89C0 /* DayNoteWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B86C5B837F6FEBE4578EED49 /* DayNoteWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0DD22CB6C2E8E29B0AF6C12D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB1CACA38C1DFA1935544109 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2D9303E0ACA8F7E4DA6127FD;
+			remoteInfo = DayNoteWidgets;
+		};
+		44775B0D037DEF0B74B20AB0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB1CACA38C1DFA1935544109 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05C9D6D3A1FA44C1F2EE459F;
+			remoteInfo = DayNoteAI;
+		};
+		52E8029C9EA91C4C97009564 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB1CACA38C1DFA1935544109 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05C9D6D3A1FA44C1F2EE459F;
+			remoteInfo = DayNoteAI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		354DE1AFDDAA7FBB961D5290 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				613088DC14B73BB77ADF89C0 /* DayNoteWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		BE1D1C298D8A413C0A28A73A /* AssistantCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AssistantCoordinator.swift"; path = "DayNoteAI/AI/AssistantCoordinator.swift"; sourceTree = SOURCE_ROOT; };
+		E7AE597615EE2733D5239423 /* BackendAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackendAPIClient.swift"; path = "DayNoteAI/AI/BackendAPIClient.swift"; sourceTree = SOURCE_ROOT; };
+		B3DE0FF3CEF41A1F112290D9 /* FoundationModelsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FoundationModelsClient.swift"; path = "DayNoteAI/AI/FoundationModelsClient.swift"; sourceTree = SOURCE_ROOT; };
+		3CF50C6908F3614710AD09A8 /* ToolExecutionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ToolExecutionEngine.swift"; path = "DayNoteAI/AI/ToolExecutionEngine.swift"; sourceTree = SOURCE_ROOT; };
+		F647B43BDCC4B80858B8512A /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppEnvironment.swift"; path = "DayNoteAI/App/AppEnvironment.swift"; sourceTree = SOURCE_ROOT; };
+		D50A45807F190FB1AA3BBDAA /* DayNoteAI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "DayNoteAI.entitlements"; path = "DayNoteAI/App/DayNoteAI.entitlements"; sourceTree = SOURCE_ROOT; };
+		580795F56600E85B2748E1C6 /* DayNoteAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteAIApp.swift"; path = "DayNoteAI/App/DayNoteAIApp.swift"; sourceTree = SOURCE_ROOT; };
+		F40EF72B19C486BC86DABC8E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "DayNoteAI/App/Info.plist"; sourceTree = SOURCE_ROOT; };
+		8C6F57D796291B5A0D8EF5A7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "PrivacyInfo.xcprivacy"; path = "DayNoteAI/App/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		6C9218283509624BAD14675A /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootTabView.swift"; path = "DayNoteAI/App/RootTabView.swift"; sourceTree = SOURCE_ROOT; };
+		BA2F309EDCAEA7F169621CC4 /* MemoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MemoryModels.swift"; path = "DayNoteAI/Data/Models/MemoryModels.swift"; sourceTree = SOURCE_ROOT; };
+		59399A539B7048B434DC7531 /* ProductivityModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProductivityModels.swift"; path = "DayNoteAI/Data/Models/ProductivityModels.swift"; sourceTree = SOURCE_ROOT; };
+		BBBC55001FB69A9E2A1E5702 /* SystemModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemModels.swift"; path = "DayNoteAI/Data/Models/SystemModels.swift"; sourceTree = SOURCE_ROOT; };
+		559A849DD5CA63CC5930BB67 /* UserModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserModels.swift"; path = "DayNoteAI/Data/Models/UserModels.swift"; sourceTree = SOURCE_ROOT; };
+		B2C43CF9B6B589CAEAC6D987 /* DayNoteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteStore.swift"; path = "DayNoteAI/Data/Repositories/DayNoteStore.swift"; sourceTree = SOURCE_ROOT; };
+		3A0783D8791C1777878E779B /* DocumentProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DocumentProcessor.swift"; path = "DayNoteAI/Data/Repositories/DocumentProcessor.swift"; sourceTree = SOURCE_ROOT; };
+		C2CB4E19DF9FFD2683DB1B57 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncEngine.swift"; path = "DayNoteAI/Data/Repositories/SyncEngine.swift"; sourceTree = SOURCE_ROOT; };
+		39B6893AF1F2B871E7D7E511 /* AIOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIOrbView.swift"; path = "DayNoteAI/DesignSystem/Components/AIOrbView.swift"; sourceTree = SOURCE_ROOT; };
+		FEE4D6A2F9218E3448C87866 /* AudioWaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioWaveformView.swift"; path = "DayNoteAI/DesignSystem/Components/AudioWaveformView.swift"; sourceTree = SOURCE_ROOT; };
+		A78BEFDDE5F069C8B86B7C8D /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GlassCard.swift"; path = "DayNoteAI/DesignSystem/Components/GlassCard.swift"; sourceTree = SOURCE_ROOT; };
+		26D3E7F8897D7E590372857F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "DayNoteAI/DesignSystem/Theme.swift"; sourceTree = SOURCE_ROOT; };
+		906C1DEF6BD7A97CCA5EE53F /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalendarService.swift"; path = "DayNoteAI/Integrations/CalendarService.swift"; sourceTree = SOURCE_ROOT; };
+		62E1E6DEDA0BAA93439CDD77 /* ExternalIntegrationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExternalIntegrationManager.swift"; path = "DayNoteAI/Integrations/ExternalIntegrationManager.swift"; sourceTree = SOURCE_ROOT; };
+		B15772BE115F8CE8FD1CF51F /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationService.swift"; path = "DayNoteAI/Integrations/NotificationService.swift"; sourceTree = SOURCE_ROOT; };
+		107A7492220B00F05D675D8F /* DayNoteAppEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteAppEntities.swift"; path = "DayNoteAI/Intents/DayNoteAppEntities.swift"; sourceTree = SOURCE_ROOT; };
+		3453E7597A5FCB5C1D8F88E2 /* DayNoteAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteAppIntents.swift"; path = "DayNoteAI/Intents/DayNoteAppIntents.swift"; sourceTree = SOURCE_ROOT; };
+		E274D90BF81347E972435A54 /* DayNoteShortcutsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteShortcutsProvider.swift"; path = "DayNoteAI/Intents/DayNoteShortcutsProvider.swift"; sourceTree = SOURCE_ROOT; };
+		0BBC9441770EC50B1A83D29D /* AssistantHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AssistantHomeView.swift"; path = "DayNoteAI/Presentation/Assistant/AssistantHomeView.swift"; sourceTree = SOURCE_ROOT; };
+		F44982729BE6244BB1261663 /* AuthGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthGateView.swift"; path = "DayNoteAI/Presentation/Auth/AuthGateView.swift"; sourceTree = SOURCE_ROOT; };
+		8EE4F8A9DB9B5D0E75EF5A9B /* CalendarScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalendarScreenView.swift"; path = "DayNoteAI/Presentation/Calendar/CalendarScreenView.swift"; sourceTree = SOURCE_ROOT; };
+		CCFDF28FC63EF4614432BAA6 /* MemoryHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MemoryHubView.swift"; path = "DayNoteAI/Presentation/Memory/MemoryHubView.swift"; sourceTree = SOURCE_ROOT; };
+		3D62F70CE18F65EADF141A03 /* MyDayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MyDayView.swift"; path = "DayNoteAI/Presentation/MyDay/MyDayView.swift"; sourceTree = SOURCE_ROOT; };
+		78288284AEDFEE3591DB1FDD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "DayNoteAI/Presentation/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		F8FF462E7809D82B597BBA1C /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TasksView.swift"; path = "DayNoteAI/Presentation/Tasks/TasksView.swift"; sourceTree = SOURCE_ROOT; };
+		D5283F60431C3C7A2FFCF4C8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "DayNoteAI/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		0CF84EB07DF2D97FE53AC923 /* ConsentManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConsentManager.swift"; path = "DayNoteAI/Security/ConsentManager.swift"; sourceTree = SOURCE_ROOT; };
+		C21309D74C331FC650546476 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainService.swift"; path = "DayNoteAI/Security/KeychainService.swift"; sourceTree = SOURCE_ROOT; };
+		4431858DE75E51A9516A828B /* LocalEncryptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalEncryptionService.swift"; path = "DayNoteAI/Security/LocalEncryptionService.swift"; sourceTree = SOURCE_ROOT; };
+		873A36EDC1009CEC074BF455 /* SupabaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SupabaseAuthService.swift"; path = "DayNoteAI/Security/SupabaseAuthService.swift"; sourceTree = SOURCE_ROOT; };
+		FEEDB4FFBF15ED475D63A262 /* VoiceAssistantService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceAssistantService.swift"; path = "DayNoteAI/Voice/VoiceAssistantService.swift"; sourceTree = SOURCE_ROOT; };
+		44A448410C31D7B88DA89C5A /* DayNoteIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteIntegrationTests.swift"; path = "DayNoteAITests/DayNoteIntegrationTests.swift"; sourceTree = SOURCE_ROOT; };
+		9FB19C5904258B23A5D6A105 /* DayNoteAIUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteAIUITests.swift"; path = "DayNoteAIUITests/DayNoteAIUITests.swift"; sourceTree = SOURCE_ROOT; };
+		08D75901D8D75AAEC7360B69 /* DayNoteWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "DayNoteWidgets.entitlements"; path = "DayNoteWidgets/DayNoteWidgets.entitlements"; sourceTree = SOURCE_ROOT; };
+		F937E318A7234DC1DDBA2925 /* DayNoteWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DayNoteWidgetsBundle.swift"; path = "DayNoteWidgets/DayNoteWidgetsBundle.swift"; sourceTree = SOURCE_ROOT; };
+		9F9858AC4B371CBD714E38BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "DayNoteWidgets/Info.plist"; sourceTree = SOURCE_ROOT; };
+		64FA7CC26C6E318382AAF720 /* DayNoteAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DayNoteAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B86C5B837F6FEBE4578EED49 /* DayNoteWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DayNoteWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0FDF363582108D68A2E30AB0 /* DayNoteAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayNoteAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		64CC99DD066BBB190B976D74 /* DayNoteAIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayNoteAIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1510FF457421C266EFD2E7CE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED426885BF3D2708643B6CEF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D0CB53685C009A75F22F553 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9EF665612BBCF5B185ADC727,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F12CBC09B2211968DF7E1A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4D144E0070C26A4C7CA09AB,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		478A28676CD6986F251BD183 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				A776F0CFC6CF1612CC5D4467,
+				3D5C6F042616B59CE66A58B8,
+				D65B0CC8ABA6CB8BD2AA36DA,
+				9B809CBF3525C450802185A6,
+				00C45FD35CB0F9C5F764F070,
+			);
+			sourceTree = "<group>";
+		};
+		00C45FD35CB0F9C5F764F070 = {
+			isa = PBXGroup;
+			children = (
+				64FA7CC26C6E318382AAF720,
+				B86C5B837F6FEBE4578EED49,
+				0FDF363582108D68A2E30AB0,
+				64CC99DD066BBB190B976D74,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		A776F0CFC6CF1612CC5D4467 = {
+			isa = PBXGroup;
+			children = (
+				BE1D1C298D8A413C0A28A73A,
+				E7AE597615EE2733D5239423,
+				B3DE0FF3CEF41A1F112290D9,
+				3CF50C6908F3614710AD09A8,
+				F647B43BDCC4B80858B8512A,
+				D50A45807F190FB1AA3BBDAA,
+				580795F56600E85B2748E1C6,
+				F40EF72B19C486BC86DABC8E,
+				8C6F57D796291B5A0D8EF5A7,
+				6C9218283509624BAD14675A,
+				BA2F309EDCAEA7F169621CC4,
+				59399A539B7048B434DC7531,
+				BBBC55001FB69A9E2A1E5702,
+				559A849DD5CA63CC5930BB67,
+				B2C43CF9B6B589CAEAC6D987,
+				3A0783D8791C1777878E779B,
+				C2CB4E19DF9FFD2683DB1B57,
+				39B6893AF1F2B871E7D7E511,
+				FEE4D6A2F9218E3448C87866,
+				A78BEFDDE5F069C8B86B7C8D,
+				26D3E7F8897D7E590372857F,
+				906C1DEF6BD7A97CCA5EE53F,
+				62E1E6DEDA0BAA93439CDD77,
+				B15772BE115F8CE8FD1CF51F,
+				107A7492220B00F05D675D8F,
+				3453E7597A5FCB5C1D8F88E2,
+				E274D90BF81347E972435A54,
+				0BBC9441770EC50B1A83D29D,
+				F44982729BE6244BB1261663,
+				8EE4F8A9DB9B5D0E75EF5A9B,
+				CCFDF28FC63EF4614432BAA6,
+				3D62F70CE18F65EADF141A03,
+				78288284AEDFEE3591DB1FDD,
+				F8FF462E7809D82B597BBA1C,
+				D5283F60431C3C7A2FFCF4C8,
+				0CF84EB07DF2D97FE53AC923,
+				C21309D74C331FC650546476,
+				4431858DE75E51A9516A828B,
+				873A36EDC1009CEC074BF455,
+				FEEDB4FFBF15ED475D63A262,
+			);
+			name = "DayNoteAI";
+			sourceTree = "<group>";
+		};
+		3D5C6F042616B59CE66A58B8 = {
+			isa = PBXGroup;
+			children = (
+				08D75901D8D75AAEC7360B69,
+				F937E318A7234DC1DDBA2925,
+				9F9858AC4B371CBD714E38BB,
+			);
+			name = "DayNoteWidgets";
+			sourceTree = "<group>";
+		};
+		D65B0CC8ABA6CB8BD2AA36DA = {
+			isa = PBXGroup;
+			children = (
+				44A448410C31D7B88DA89C5A,
+			);
+			name = "DayNoteAITests";
+			sourceTree = "<group>";
+		};
+		9B809CBF3525C450802185A6 = {
+			isa = PBXGroup;
+			children = (
+				9FB19C5904258B23A5D6A105,
+			);
+			name = "DayNoteAIUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		05C9D6D3A1FA44C1F2EE459F /* DayNoteAI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE00E44D1CF6E2E3FA93958F;
+			buildPhases = (
+				3B91EA954C69AA0F681F7B83,
+				1510FF457421C266EFD2E7CE,
+				48788FDBAB4F70C431AC7EDB,
+				354DE1AFDDAA7FBB961D5290,
+			);
+			buildRules = ();
+			dependencies = (
+				B78D70D7786B202CEC1FDED8,
+			);
+			name = DayNoteAI;
+			packageProductDependencies = (
+				46448A6774F5120134E74F96,
+			);
+			productName = DayNoteAI;
+			productReference = 64FA7CC26C6E318382AAF720;
+			productType = "com.apple.product-type.application";
+		};
+		2D9303E0ACA8F7E4DA6127FD /* DayNoteWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6DC6E3EA87D76E3DA98F5DE3;
+			buildPhases = (
+				5F83F177572C645AF5F6353C,
+				7D0CB53685C009A75F22F553,
+			);
+			buildRules = ();
+			dependencies = (
+			);
+			name = DayNoteWidgets;
+			packageProductDependencies = (
+				B6CCC0AE988FEDC52F8087E0,
+			);
+			productName = DayNoteWidgets;
+			productReference = B86C5B837F6FEBE4578EED49;
+			productType = "com.apple.product-type.app-extension";
+		};
+		2F2FE88E302D2D446ED6495A /* DayNoteAITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAB75D1BCDFA106D1B7C0DBF;
+			buildPhases = (
+				9E3770482A84C428722F6180,
+				7F12CBC09B2211968DF7E1A3,
+			);
+			buildRules = ();
+			dependencies = (
+				BD7E154E724EFFC237DEC8CD,
+			);
+			name = DayNoteAITests;
+			packageProductDependencies = (
+				D409D8AA0D1072D7EF8BBADD,
+			);
+			productName = DayNoteAITests;
+			productReference = 0FDF363582108D68A2E30AB0;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F7544CD5A2B39D43C44749FF /* DayNoteAIUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFBFD1F34E12C332A5366D0F;
+			buildPhases = (
+				F6C17295DDC53F1EE6F056BA,
+				478A28676CD6986F251BD183,
+			);
+			buildRules = ();
+			dependencies = (
+				7A51FA6E484346BF0978DFDD,
+			);
+			name = DayNoteAIUITests;
+			packageProductDependencies = (
+			);
+			productName = DayNoteAIUITests;
+			productReference = 64CC99DD066BBB190B976D74;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EB1CACA38C1DFA1935544109 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { F7544CD5A2B39D43C44749FF = { TestTargetID = 05C9D6D3A1FA44C1F2EE459F; }; }; };
+			buildConfigurationList = EA14EA6A43D4399E6D2CE974;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, id, Base);
+			mainGroup = DF891E785808226D241F246E;
+			packageReferences = (
+				49665467E6AD2DC866CF6822 /* XCLocalSwiftPackageReference "Packages/DayNoteCore" */,
+			);
+			productRefGroup = 00C45FD35CB0F9C5F764F070;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				05C9D6D3A1FA44C1F2EE459F,
+				2D9303E0ACA8F7E4DA6127FD,
+				2F2FE88E302D2D446ED6495A,
+				F7544CD5A2B39D43C44749FF,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48788FDBAB4F70C431AC7EDB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				080689E614A776C41D90E14D,
+				CFC260B10F6BBEE380E4DD96,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3B91EA954C69AA0F681F7B83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9A4E8A7CF55150B263EAD40,
+				8AECF76E450E49458FE70865,
+				61BDFFE4DEEC4FA0E54DFB69,
+				D3A4BD37220183D3C74BB099,
+				64067487C61A400AF709D722,
+				4F26068657C58E6D20AD1437,
+				D0C0420417CB9D7CD418AABE,
+				1527CA6A39272BA58E3ED7B8,
+				669B9374CB306EBAB862171E,
+				A8992A1067D17C38F2ABCD37,
+				43426B54F3C93F61E4A57490,
+				37156DBAC2B1FFA28A7DDFFE,
+				C81D9C651B64EA06E9097DB8,
+				92CEB66B77863C8667EFE1CE,
+				169D013D59FCF08A65F188F6,
+				E8693F9DEC489968EBAEFE34,
+				4E105ECB9EFE73E39AB12F02,
+				36C05684A347A4579E206C4A,
+				3AD008A187B72F3FF3C3ACA1,
+				87C7740B11252D06E4A8EF55,
+				944D33B5F09916E8AE8DA5A6,
+				778E21FC3987738F0AF54AD1,
+				7ABB51B489D4162BC7D3A1EF,
+				A4B332F90285B225A25E0823,
+				B7AE008CFBB50D45D4CC4276,
+				9F5E7000881263415EFB96F1,
+				2F01CEF94104C18B3799C76A,
+				8C08FA6A53DAC2017F9E6B21,
+				34804F47F09D5289EF842BAF,
+				465C4594B620E37DE85618AF,
+				7E8E6A212A0C8E0292B77AAA,
+				F866E4F8F58462A0C588DEF0,
+				56873A991F9B3A9DDE68F280,
+				9D243CF95B98E05F25449371,
+				DBC3CB97A79B47886BDE5BA1,
+				A5376442579E9CAD5E7089FE,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F83F177572C645AF5F6353C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FC0580605DC071A1E5D3073,
+				73FDDE277A58DB8705F0A997,
+				9FD6FEFFDCEBEE3A0307C36F,
+				A700409E2AA5DDE8C0391EA9,
+				FA8391AAAE12DE26465287C5,
+				8B33C55AB5829F220CB515B5,
+				6F4AFBC095165F51036C445A,
+				2DDAEDB7930BE7186F60FA11,
+				6EFA60C9763D13FDE978C51C,
+				C59CC1201E8A8DE4401EE2F0,
+				5DF78FE0C88B574543B58B86,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E3770482A84C428722F6180 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B8776AC67B7386B52FE6155,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6C17295DDC53F1EE6F056BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F22C3FFCE48D09E1FD0099A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B78D70D7786B202CEC1FDED8 = {isa = PBXTargetDependency; target = 2D9303E0ACA8F7E4DA6127FD; targetProxy = 0DD22CB6C2E8E29B0AF6C12D; };
+		BD7E154E724EFFC237DEC8CD = {isa = PBXTargetDependency; target = 05C9D6D3A1FA44C1F2EE459F; targetProxy = 44775B0D037DEF0B74B20AB0; };
+		7A51FA6E484346BF0978DFDD = {isa = PBXTargetDependency; target = 05C9D6D3A1FA44C1F2EE459F; targetProxy = 52E8029C9EA91C4C97009564; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6A7A9C00E9D82F8B527AF6B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_ENABLE_MODULES = "YES";
+				CURRENT_PROJECT_VERSION = "1";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "18.0";
+				MARKETING_VERSION = "1.0.0";
+				SDKROOT = "iphoneos";
+				SWIFT_VERSION = "5.9";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+			};
+			name = Debug;
+		};
+		01172647D9872636A9E33D38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_ENABLE_MODULES = "YES";
+				CURRENT_PROJECT_VERSION = "1";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "18.0";
+				MARKETING_VERSION = "1.0.0";
+				SDKROOT = "iphoneos";
+				SWIFT_VERSION = "5.9";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = "YES";
+			};
+			name = Release;
+		};
+		967DE5DAE8F9C3546488D3FD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CODE_SIGN_ENTITLEMENTS = "DayNoteAI/App/DayNoteAI.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				INFOPLIST_FILE = "DayNoteAI/App/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+			};
+			name = Debug;
+		};
+		70A5F3AAC43D0790B57ED51A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CODE_SIGN_ENTITLEMENTS = "DayNoteAI/App/DayNoteAI.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				INFOPLIST_FILE = "DayNoteAI/App/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+			};
+			name = Release;
+		};
+		28D84A730E4B4D8D7388922C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "DayNoteWidgets/DayNoteWidgets.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				INFOPLIST_FILE = "DayNoteWidgets/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = "YES";
+			};
+			name = Debug;
+		};
+		9751983A8C4272365709CF59 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "DayNoteWidgets/DayNoteWidgets.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				INFOPLIST_FILE = "DayNoteWidgets/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = "YES";
+			};
+			name = Release;
+		};
+		5A11903B03FB64E453184E92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = "Automatic";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DayNoteAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DayNoteAI";
+			};
+			name = Debug;
+		};
+		3CE951F4F0EBA8085A15BF0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = "Automatic";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DayNoteAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DayNoteAI";
+			};
+			name = Release;
+		};
+		79122C9913826047A97E260A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "DayNoteAI";
+			};
+			name = Debug;
+		};
+		5751B38D3148EB36F1B4307B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.daynote.app.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "DayNoteAI";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EA14EA6A43D4399E6D2CE974 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A7A9C00E9D82F8B527AF6B5 /* Debug */,
+				01172647D9872636A9E33D38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE00E44D1CF6E2E3FA93958F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				967DE5DAE8F9C3546488D3FD /* Debug */,
+				70A5F3AAC43D0790B57ED51A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6DC6E3EA87D76E3DA98F5DE3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28D84A730E4B4D8D7388922C /* Debug */,
+				9751983A8C4272365709CF59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FAB75D1BCDFA106D1B7C0DBF = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A11903B03FB64E453184E92 /* Debug */,
+				3CE951F4F0EBA8085A15BF0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFBFD1F34E12C332A5366D0F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79122C9913826047A97E260A /* Debug */,
+				5751B38D3148EB36F1B4307B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		49665467E6AD2DC866CF6822 /* XCLocalSwiftPackageReference "Packages/DayNoteCore" */ = {isa = XCLocalSwiftPackageReference; relativePath = Packages/DayNoteCore; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		46448A6774F5120134E74F96 /* DayNoteCore */ = {isa = XCSwiftPackageProductDependency; package = 49665467E6AD2DC866CF6822; productName = DayNoteCore; };
+		B6CCC0AE988FEDC52F8087E0 /* DayNoteCore */ = {isa = XCSwiftPackageProductDependency; package = 49665467E6AD2DC866CF6822; productName = DayNoteCore; };
+		D409D8AA0D1072D7EF8BBADD /* DayNoteCore */ = {isa = XCSwiftPackageProductDependency; package = 49665467E6AD2DC866CF6822; productName = DayNoteCore; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EB1CACA38C1DFA1935544109 /* Project object */;
+}
