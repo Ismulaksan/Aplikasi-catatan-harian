@@ -89,6 +89,7 @@ public enum DayNoteTypography {
     public static let badge = Font.system(.caption2, design: .rounded, weight: .semibold)
 }
 
+@MainActor
 public enum DayNoteHaptics {
     public static func impact(_ style: Style = .light, enabled: Bool = true) {
         guard enabled else { return }

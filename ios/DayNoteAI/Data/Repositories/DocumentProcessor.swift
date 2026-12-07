@@ -1,10 +1,8 @@
 import Foundation
+import Compression
 import PDFKit
 import Vision
 import DayNoteCore
-#if canImport(UIKit)
-import UIKit
-#endif
 
 public struct ExtractedDocumentContent: Sendable {
     public var text: String
@@ -12,9 +10,9 @@ public struct ExtractedDocumentContent: Sendable {
     public var errorMessage: String?
 }
 
-/// Controlled on-device document text extraction supporting PDF, TXT, Markdown, DOCX, Images (OCR),
-/// and safe status reporting for Audio/unsupported formats (spec §14).
-/// Never fabricates document summaries when extraction fails.
+/// Controlled on-device document text extraction supporting PDF, TXT, Markdown, DOCX (pure-Swift
+/// ZIP + zlib `word/document.xml` reader compatible with iOS & macOS), and Images (Vision OCR).
+/// Never fabricates document summaries when extraction fails (spec §14).
 public final class DocumentProcessor: Sendable {
     public init() {}
 
@@ -47,7 +45,11 @@ public final class DocumentProcessor: Sendable {
     private func extractPlainText(from url: URL) -> ExtractedDocumentContent {
         do {
             let text = try String(contentsOf: url, encoding: .utf8)
-            return ExtractedDocumentContent(text: text.trimmed, status: text.trimmed.isEmpty ? .failed : .indexed, errorMessage: text.trimmed.isEmpty ? "File contains no readable text." : nil)
+            return ExtractedDocumentContent(
+                text: text.trimmed,
+                status: text.trimmed.isEmpty ? .failed : .indexed,
+                errorMessage: text.trimmed.isEmpty ? "File contains no readable text." : nil
+            )
         } catch {
             return ExtractedDocumentContent(text: "", status: .failed, errorMessage: error.localizedDescription)
         }
@@ -74,29 +76,112 @@ public final class DocumentProcessor: Sendable {
         return ExtractedDocumentContent(text: combined, status: .indexed, errorMessage: nil)
     }
 
-    /// Reads `word/document.xml` from a DOCX archive using Apple's NSAttributedString / XML extraction,
-    /// falling back to clean XML tag stripping when available.
+    /// Reads `word/document.xml` from a standard OOXML `.docx` ZIP archive on both iOS and macOS.
     private func extractDOCX(from url: URL) -> ExtractedDocumentContent {
-        do {
-            let data = try Data(contentsOf: url)
-            if let attributed = try? NSAttributedString(
-                data: data,
-                options: [.documentType: NSAttributedString.DocumentType.officeOpenXML],
-                documentAttributes: nil
-            ) {
-                let text = attributed.string.trimmed
-                if !text.isEmpty {
-                    return ExtractedDocumentContent(text: text, status: .indexed, errorMessage: nil)
-                }
-            }
+        guard let data = try? Data(contentsOf: url),
+              let xmlData = Self.extractZipEntry(named: "word/document.xml", from: data),
+              let xmlString = String(data: xmlData, encoding: .utf8)
+        else {
             return ExtractedDocumentContent(
                 text: "",
                 status: .failed,
-                errorMessage: "Could not extract text from DOCX file."
+                errorMessage: "Could not read word/document.xml from DOCX archive."
             )
-        } catch {
-            return ExtractedDocumentContent(text: "", status: .failed, errorMessage: error.localizedDescription)
         }
+        let plain = xmlString
+            .replacingOccurrences(of: "</w:p>", with: "\n")
+            .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+            .replacingOccurrences(of: "&amp;", with: "&")
+            .replacingOccurrences(of: "&lt;", with: "<")
+            .replacingOccurrences(of: "&gt;", with: ">")
+            .replacingOccurrences(of: "&quot;", with: "\"")
+            .trimmed
+
+        if plain.isEmpty {
+            return ExtractedDocumentContent(text: "", status: .failed, errorMessage: "DOCX contains no readable text.")
+        }
+        return ExtractedDocumentContent(text: plain, status: .indexed, errorMessage: nil)
+    }
+
+    /// Minimal ZIP Central Directory reader + raw DEFLATE decompression via Apple's `Compression` framework.
+    private static func extractZipEntry(named target: String, from archive: Data) -> Data? {
+        let bytes = [UInt8](archive)
+        let count = bytes.count
+        guard count >= 22 else { return nil }
+
+        // Locate End of Central Directory signature (0x06054b50)
+        var eocdOffset: Int?
+        let searchStart = max(0, count - 65_557)
+        for i in stride(from: count - 22, through: searchStart, by: -1) {
+            if bytes[i] == 0x50, bytes[i + 1] == 0x4B, bytes[i + 2] == 0x05, bytes[i + 3] == 0x06 {
+                eocdOffset = i
+                break
+            }
+        }
+        guard let eocd = eocdOffset else { return nil }
+        let cdOffset = Int(readUInt32(bytes, eocd + 16))
+        let totalEntries = Int(readUInt16(bytes, eocd + 10))
+        var cursor = cdOffset
+
+        for _ in 0 ..< totalEntries {
+            guard cursor + 46 <= count,
+                  bytes[cursor] == 0x50, bytes[cursor + 1] == 0x4B,
+                  bytes[cursor + 2] == 0x01, bytes[cursor + 3] == 0x02
+            else { break }
+
+            let compressionMethod = readUInt16(bytes, cursor + 10)
+            let compressedSize = Int(readUInt32(bytes, cursor + 20))
+            let uncompressedSize = Int(readUInt32(bytes, cursor + 24))
+            let nameLen = Int(readUInt16(bytes, cursor + 28))
+            let extraLen = Int(readUInt16(bytes, cursor + 30))
+            let commentLen = Int(readUInt16(bytes, cursor + 32))
+            let localHeaderOffset = Int(readUInt32(bytes, cursor + 42))
+
+            let nameStart = cursor + 46
+            guard nameStart + nameLen <= count else { break }
+            let entryName = String(bytes: bytes[nameStart ..< (nameStart + nameLen)], encoding: .utf8) ?? ""
+            cursor = nameStart + nameLen + extraLen + commentLen
+
+            if entryName == target {
+                guard localHeaderOffset + 30 <= count else { return nil }
+                let localNameLen = Int(readUInt16(bytes, localHeaderOffset + 26))
+                let localExtraLen = Int(readUInt16(bytes, localHeaderOffset + 28))
+                let payloadStart = localHeaderOffset + 30 + localNameLen + localExtraLen
+                let payloadEnd = payloadStart + compressedSize
+                guard payloadEnd <= count else { return nil }
+                let compressed = Data(bytes[payloadStart ..< payloadEnd])
+
+                if compressionMethod == 0 {
+                    return compressed
+                } else if compressionMethod == 8 {
+                    let capacity = max(uncompressedSize, compressedSize * 4, 4096)
+                    var output = Data(count: capacity)
+                    let decodedCount = output.withUnsafeMutableBytes { dstPtr -> Int in
+                        compressed.withUnsafeBytes { srcPtr -> Int in
+                            guard let dst = dstPtr.bindMemory(to: UInt8.self).baseAddress,
+                                  let src = srcPtr.bindMemory(to: UInt8.self).baseAddress else { return 0 }
+                            return compression_decode_buffer(dst, capacity, src, compressed.count, nil, COMPRESSION_ZLIB)
+                        }
+                    }
+                    guard decodedCount > 0 else { return nil }
+                    output.count = decodedCount
+                    return output
+                }
+                return nil
+            }
+        }
+        return nil
+    }
+
+    private static func readUInt16(_ b: [UInt8], _ offset: Int) -> UInt16 {
+        UInt16(b[offset]) | (UInt16(b[offset + 1]) << 8)
+    }
+
+    private static func readUInt32(_ b: [UInt8], _ offset: Int) -> UInt32 {
+        UInt32(b[offset])
+            | (UInt32(b[offset + 1]) << 8)
+            | (UInt32(b[offset + 2]) << 16)
+            | (UInt32(b[offset + 3]) << 24)
     }
 
     private func extractImageOCR(from url: URL) async -> ExtractedDocumentContent {

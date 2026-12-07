@@ -1,0 +1,89 @@
+name: DAYNOTE AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  backend-and-supabase-rls:
+    name: Backend FastAPI, Auth & Supabase RLS Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Compile Python sources
+        run: |
+          python -m py_compile \
+            backend/app/config.py \
+            backend/app/security.py \
+            backend/app/supabase_auth.py \
+            backend/app/database.py \
+            backend/app/ai/providers.py \
+            backend/app/ai/orchestrator.py \
+            backend/app/services.py \
+            backend/app/main.py \
+            backend/run_local_server.py
+
+      - name: Verify FastAPI app & protected routes mount cleanly
+        run: |
+          python -c "
+          import sys; sys.path.insert(0, 'backend')
+          from app.main import app
+          assert app is not None, 'FastAPI app did not initialize'
+          paths = {r.path for r in app.routes}
+          for expected in ['/health', '/api/v1/auth/sign-up', '/api/v1/auth/sign-in', '/api/v1/auth/me', '/api/v1/ai/chat', '/api/v1/tasks', '/api/v1/notes', '/api/v1/memory', '/api/v1/calendar', '/api/v1/projects', '/api/v1/reports/daily', '/api/v1/integrations']:
+              assert expected in paths, f'Missing route: {expected}'
+          print('Verified FastAPI routes:', len(paths))
+          "
+
+      - name: Run backend security, Auth, isolation & RLS SQL audit tests
+        run: python -m unittest discover -s backend/tests -v
+
+  ios-build-and-tests:
+    name: iOS Swift 6 DayNoteCore & Xcode 16 Build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select latest Xcode 16+
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run DayNoteCore Swift Testing suite
+        working-directory: ios/Packages/DayNoteCore
+        run: swift test
+
+      - name: Build DayNoteBridge Swift executable
+        working-directory: ios/Packages/DayNoteCore
+        run: swift build --product DayNoteBridge
+
+      - name: Lint Xcode project, plists, entitlements & Privacy Manifest
+        run: |
+          plutil -lint \
+            ios/DayNoteAI/App/Info.plist \
+            ios/DayNoteAI/App/DayNoteAI.entitlements \
+            ios/DayNoteAI/App/PrivacyInfo.xcprivacy \
+            ios/DayNoteWidgets/Info.plist \
+            ios/DayNoteWidgets/DayNoteWidgets.entitlements \
+            ios/DayNoteAI.xcodeproj/project.pbxproj
+
+      - name: Build DayNoteAI iOS app & WidgetKit extension for iOS Simulator
+        run: |
+          xcodebuild \
+            -project ios/DayNoteAI.xcodeproj \
+            -scheme DayNoteAI \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
